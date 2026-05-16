@@ -1,0 +1,79 @@
+<!-- SEO Meta Wrapper (Sirf Blogger/WordPress HTML block ke liye) -->
+<div class="prayer-seo-wrapper" itemscope itemtype="https://schema.org/Table">
+    <h2 itemprop="about">Namaz Timings in Shahjahanpur, UP - Today's Salah Schedule</h2>
+    
+    <div class="prayer-container">
+        <div class="prayer-header">
+            <h1 id="main-title">🕌 Shahjahanpur Namaz Time</h1>
+            <p id="current-date"></p>
+        </div>
+        
+        <div class="prayer-list">
+            <div class="time-card"><span>Fajr (Early Morning)</span> <strong id="fajr">--:--</strong></div>
+            <div class="time-card"><span>Sunrise (Shuruq)</span> <strong id="sunrise">--:--</strong></div>
+            <div class="time-card"><span>Dhuhr (Noon)</span> <strong id="dhuhr">--:--</strong></div>
+            <div class="time-card"><span>Asr (Afternoon)</span> <strong id="asr">--:--</strong></div>
+            <div class="time-card"><span>Maghrib (Sunset)</span> <strong id="maghrib">--:--</strong></div>
+            <div class="time-card"><span>Isha (Night)</span> <strong id="isha">--:--</strong></div>
+        </div>
+        
+        <div class="prayer-footer">
+            <p>Accurate Salah times for Shahjahanpur, Uttar Pradesh (242001).</p>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Premium Islamic Theme */
+    .prayer-container {
+        background: linear-gradient(145deg, #013220, #004d40);
+        color: #f1f1f1;
+        font-family: 'Poppins', sans-serif;
+        border-radius: 20px;
+        padding: 25px;
+        max-width: 400px;
+        margin: 20px auto;
+        box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+        border: 1px solid #d4af37;
+        text-align: center;
+    }
+    .prayer-header h1 {
+        margin: 0;
+        font-size: 1.5rem;
+        color: #d4af37; /* Islamic Gold */
+        text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+    }
+    .prayer-seo-wrapper h2 { display: none; } /* Hidden from users but visible to Google */
+    .time-card {
+        background: rgba(255, 255, 255, 0.05);
+        margin: 8px 0;
+        padding: 15px;
+        border-radius: 12px;
+        display: flex;
+        justify-content: space-between;
+        border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+    }
+    .time-card strong { color: #d4af37; font-size: 1.2rem; }
+    .prayer-footer { font-size: 11px; margin-top: 15px; opacity: 0.7; }
+</style>
+
+<script>
+    async function fetchSEOPrays() {
+        const lat = 27.8838;
+        const lon = 79.9122;
+        try {
+            const res = await fetch(`https://api.aladhan.com/v1/timings?latitude=${lat}&longitude=${lon}&method=2`);
+            const json = await res.json();
+            const t = json.data.timings;
+            
+            document.getElementById('fajr').innerText = t.Fajr;
+            document.getElementById('sunrise').innerText = t.Sunrise;
+            document.getElementById('dhuhr').innerText = t.Dhuhr;
+            document.getElementById('asr').innerText = t.Asr;
+            document.getElementById('maghrib').innerText = t.Maghrib;
+            document.getElementById('isha').innerText = t.Isha;
+            document.getElementById('current-date').innerText = new Date().toDateString();
+        } catch (e) { console.log("Error loading times"); }
+    }
+    fetchSEOPrays();
+</script>
